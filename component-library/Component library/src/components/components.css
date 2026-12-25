@@ -1,0 +1,167 @@
+:root {
+  --cl-ink: #193329;
+  --cl-muted: #4f645a;
+  --cl-primary: #234c38;
+  --cl-primary-hover: #173826;
+  --cl-tint: #e9efe2;
+  --cl-line: #d7e0d4;
+  --cl-surface: #fff;
+  --cl-focus: #316649;
+  --cl-radius: 16px;
+}
+
+.cl-button,
+.cl-card,
+.cl-modal,
+.cl-modal__close {
+  box-sizing: border-box;
+}
+
+.cl-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.cl-button--primary {
+  color: var(--cl-surface);
+  background: var(--cl-primary);
+}
+
+.cl-button--primary:hover:not(:disabled) {
+  background: var(--cl-primary-hover);
+}
+
+.cl-button--secondary {
+  color: var(--cl-primary);
+  background: var(--cl-surface);
+  border-color: #819a86;
+}
+
+.cl-button--secondary:hover:not(:disabled),
+.cl-button--ghost:hover:not(:disabled),
+.cl-modal__close:hover {
+  background: var(--cl-tint);
+}
+
+.cl-button--ghost {
+  color: var(--cl-primary);
+  background: transparent;
+}
+
+.cl-button:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.cl-button:focus-visible,
+.cl-modal__close:focus-visible {
+  outline: 2px solid var(--cl-focus);
+  outline-offset: 3px;
+}
+
+.cl-card {
+  overflow: hidden;
+  color: var(--cl-ink);
+  background: var(--cl-surface);
+  border: 1px solid var(--cl-line);
+  border-radius: var(--cl-radius);
+}
+
+.cl-card__body,
+.cl-card__footer {
+  padding: 1rem;
+}
+
+.cl-card__footer {
+  border-top: 1px solid var(--cl-line);
+}
+
+.cl-modal {
+  position: fixed;
+  width: min(28rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  padding: 0;
+  color: var(--cl-ink);
+  background: var(--cl-surface);
+  border: 1px solid var(--cl-line);
+  border-radius: var(--cl-radius);
+  box-shadow: 0 24px 72px rgb(18 38 27 / 24%);
+}
+
+.cl-modal::backdrop {
+  background: rgb(15 35 26 / 56%);
+}
+
+.cl-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.25rem 0;
+}
+
+.cl-modal__header h2 {
+  margin: 0;
+  padding-block: 0.3rem;
+  font: inherit;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.cl-modal__close {
+  display: grid;
+  flex: 0 0 44px;
+  height: 44px;
+  place-items: center;
+  color: var(--cl-ink);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+.cl-modal__body {
+  padding: 0.75rem 1.25rem 1.25rem;
+  color: var(--cl-muted);
+  overflow-wrap: anywhere;
+}
+
+.cl-modal__body > :first-child {
+  margin-top: 0;
+}
+
+.cl-modal__body > :last-child {
+  margin-bottom: 0;
+}
+
+.cl-modal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--cl-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-button {
+    transition: none;
+  }
+}
